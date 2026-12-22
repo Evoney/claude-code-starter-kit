@@ -68,7 +68,7 @@ After installing:
 | Hooks | `.claude/hooks/` | Block dangerous commands, format on edit, run tests before "done", inject `HANDOFF.md` at session start. |
 | Skills | `.claude/skills/` | Design, backend, docs, documents, video, research, second-AI review, visual review, media APIs, batch jobs, handoff. |
 | Subagents | `.claude/agents/` | `backend`, `researcher`, `reviewer`, `tester`. |
-| Commands | `.claude/commands/` | `/verify`, `/ship`, `/handoff`. |
+| Commands | `.claude/commands/` | `/verify`, `/ship`. (`/handoff` comes from the skill.) |
 | MCP | `.mcp.json`, `.mcp.optional.json` | Playwright and Context7 by default; Supabase (read-only), GitHub and Figma as optional examples. |
 | CI / GitHub | `.github/` | Generic `ci.yml` (Node and Python), `claude.yml` (`@claude` on PRs), PR template. |
 | Knowledge | `DESIGN.md`, `docs/`, `HANDOFF.md` | Design tokens, decision records (ADRs), where the last agent stopped. |
@@ -117,7 +117,7 @@ You decide/approve → Claude Code (main agent) plans and splits the work
 │   ├── hooks/      block-danger · format-lint · check-done · session-context
 │   ├── skills/     11 skills
 │   ├── agents/     backend · researcher · reviewer · tester
-│   └── commands/   verify · ship · handoff
+│   └── commands/   verify · ship
 ├── .github/        workflows (ci, claude) · pull_request_template.md
 ├── docs/           decisions/ (ADRs), specs, plans
 ├── .claude-plugin/ plugin.json · marketplace.json  (plus plugin/hooks.json)
