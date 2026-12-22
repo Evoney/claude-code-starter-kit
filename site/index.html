@@ -86,6 +86,8 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.02em;font-
 .flow p{font-size:14px;color:var(--muted)}
 .flow code{display:inline-block;margin-top:10px;font-size:12px;color:var(--blue);background:rgba(106,168,255,.08);padding:2px 8px;border-radius:6px}
 .flow{padding:0}
+.flow-win{border:0}
+.flow p code{display:inline;margin:0;padding:1px 4px}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
@@ -160,6 +162,47 @@ footer a{color:var(--muted)}
   section{padding:52px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ---- glassmorphism + terminal UI ---- */
+:root{--glass:rgba(24,27,38,.55);--glass-line:rgba(255,255,255,.11);--muted:#aab0c2;--dim:#868ca2}
+body{background:var(--bg);isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(42% 34% at 12% 18%,rgba(238,122,86,.30),transparent 70%),
+  radial-gradient(38% 34% at 88% 30%,rgba(106,168,255,.24),transparent 70%),
+  radial-gradient(46% 38% at 30% 82%,rgba(76,195,138,.16),transparent 70%),
+  radial-gradient(40% 34% at 82% 88%,rgba(238,122,86,.20),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px)}
+.hero::before{display:none}
+.card,.flow,.term,.band,.install,.btn:not(.primary){background:var(--glass);border-color:var(--glass-line);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.card,.flow,.term,.band{box-shadow:0 24px 60px -32px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.09)}
+.band{background:linear-gradient(135deg,rgba(238,122,86,.16),transparent 60%),var(--glass)}
+nav{background:rgba(12,13,18,.6);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom-color:var(--glass-line)}
+.install code,.perm div,.chips span{background:rgba(6,7,11,.55)}
+.copy,.term header,.term pre{background:transparent}
+.term pre{background:rgba(6,7,11,.5)}
+.copy{font-family:var(--mono)}
+
+/* terminal window bar */
+.card[data-file],.flow-win{padding-top:58px;position:relative}
+.card[data-file]::before,.flow-win::before{content:"\25CF  \25CF  \25CF";white-space:pre;position:absolute;inset:0 0 auto 0;height:34px;padding:0 14px;font:10px/34px var(--mono);color:var(--line2);border-bottom:1px solid var(--glass-line);background:rgba(255,255,255,.025)}
+.card[data-file]::after,.flow-win::after{content:attr(data-file);position:absolute;top:0;left:76px;right:12px;font:12px/34px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flow-win{padding-top:34px;border:1px solid var(--glass-line);border-radius:var(--r);overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%)}
+.flow-win .flow{border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* terminal type */
+body,h1,h2,h3,.btn{font-family:var(--mono)}
+.card p,.sec-head p,.lead,.flow p,.list li,.split .card ul,.band p,.fine{font-family:var(--sans)}
+h1{font-size:clamp(32px,4.8vw,52px);letter-spacing:-.04em}
+h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.03em}
+h2::before{content:"$ ";color:var(--accent)}
+.card h3{font-size:16.5px}
+h1 em::after{content:"_";animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.btn,.copy{border-radius:8px}
+
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.flow,.term,.band,.install,nav{background:var(--panel)}}
+@media (prefers-reduced-transparency:reduce){.card,.flow,.term,.band,.install,nav{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}body::before,body::after{display:none}}
+@media (prefers-reduced-motion:reduce){h1 em::after{animation:none}}
 </style>
 </head>
 <body>
@@ -229,14 +272,14 @@ footer a{color:var(--muted)}
       <p>Script installs never overwrite your files unless you pass <code>--force</code>.</p>
     </div>
     <div class="methods">
-      <article class="card"><span class="tag">npx</span><h3>Run in your project</h3><p>No clone. Needs Node.js and bash.</p>
+      <article class="card" data-file="~/run/npx"><span class="tag">npx</span><h3>Run in your project</h3><p>No clone. Needs Node.js and bash.</p>
         <div class="install"><code id="m1">npx github:Evoney/claude-code-starter-kit</code><button class="copy" data-copy="m1" type="button">Copy</button></div>
       </article>
-      <article class="card"><span class="tag">Claude Code plugin</span><h3>Nothing added to your repo</h3><p>Hooks, skills, agents, commands and MCP. No CLAUDE.md, permissions or CI.</p>
+      <article class="card" data-file="~/run/plugin"><span class="tag">Claude Code plugin</span><h3>Nothing added to your repo</h3><p>Hooks, skills, agents, commands and MCP. No CLAUDE.md, permissions or CI.</p>
         <div class="install"><code id="m2">/plugin marketplace add Evoney/claude-code-starter-kit</code><button class="copy" data-copy="m2" type="button">Copy</button></div>
         <div class="install"><code id="m3">/plugin install starter-kit@evoney</code><button class="copy" data-copy="m3" type="button">Copy</button></div>
       </article>
-      <article class="card"><span class="tag">Shell script</span><h3>No Node needed</h3><p>Download it, read it, run it.</p>
+      <article class="card" data-file="~/run/install.sh"><span class="tag">Shell script</span><h3>No Node needed</h3><p>Download it, read it, run it.</p>
         <div class="install"><code id="m4">curl -fsSLO https://raw.githubusercontent.com/Evoney/claude-code-starter-kit/main/scripts/remote-install.sh</code><button class="copy" data-copy="m4" type="button">Copy</button></div>
         <div class="install"><code id="m5">bash remote-install.sh . --dry-run</code><button class="copy" data-copy="m5" type="button">Copy</button></div>
       </article>
@@ -251,6 +294,7 @@ footer a{color:var(--muted)}
       <h2>Plan, build, verify, review, ship.</h2>
       <p>You decide and approve. Claude Code plans and delegates. Hooks keep it honest: no "done" without green tests.</p>
     </div>
+    <div class="flow-win" data-file="workflow.sh">
     <ol class="flow" style="padding:0">
       <li><h3>Plan</h3><p>Claude writes the plan in plan mode. You approve before any code.</p><code>Shift+Tab</code></li>
       <li><h3>Build</h3><p>Skills and subagents do the work, one task and one context each.</p><code>.claude/agents</code></li>
@@ -258,6 +302,7 @@ footer a{color:var(--muted)}
       <li><h3>Review</h3><p>For big jobs, a second AI reads the diff. Fix, then review again.</p><code>codex-review</code></li>
       <li><h3>Ship</h3><p>Open the PR, let <code>babysit</code> chase CI and comments. You merge.</p><code>/ship</code></li>
     </ol>
+    </div>
   </div>
 </section>
 
@@ -270,14 +315,14 @@ footer a{color:var(--muted)}
     </div>
 
     <div class="bento">
-      <article class="card c-rules">
+      <article class="card c-rules" data-file="CLAUDE.md">
         <span class="tag">House rules</span>
         <div class="big">1<small>file, both agents</small></div>
         <h3>CLAUDE.md + AGENTS.md</h3>
         <p>Build and test commands, code style and what never to touch. Short on purpose: every line is read every session.</p>
       </article>
 
-      <article class="card c-perms">
+      <article class="card c-perms" data-file=".claude/settings.json">
         <span class="tag">Permissions · settings.json</span>
         <h3>Read freely. Ask before pushing. Never touch secrets.</h3>
         <p>Conservative defaults you can tune for your stack.</p>
@@ -288,7 +333,7 @@ footer a{color:var(--muted)}
         </div>
       </article>
 
-      <article class="card c-hooks">
+      <article class="card c-hooks" data-file=".claude/hooks/">
         <span class="tag">Hooks</span>
         <h3>Rules the model can't talk its way around</h3>
         <ul class="list">
@@ -299,7 +344,7 @@ footer a{color:var(--muted)}
         </ul>
       </article>
 
-      <article class="card c-skills">
+      <article class="card c-skills" data-file=".claude/skills/">
         <span class="tag">12 skills · 4 subagents · 2 commands</span>
         <h3>Procedures loaded only when needed</h3>
         <div class="chips">
@@ -311,7 +356,7 @@ footer a{color:var(--muted)}
         </div>
       </article>
 
-      <article class="card c-babysit">
+      <article class="card c-babysit" data-file="skills/babysit/SKILL.md">
         <span class="tag">New skill · babysit</span>
         <h3>Your PR, watched until it's ready to merge</h3>
         <p>Say <code>babysit PR 12</code>. Claude follows CI, fixes failures, handles review comments and resolves conflicts.</p>
@@ -322,17 +367,17 @@ footer a{color:var(--muted)}
         </ul>
       </article>
 
-      <article class="card c-small">
+      <article class="card c-small" data-file=".mcp.json">
         <span class="tag">MCP</span>
         <h3>Eyes and docs</h3>
         <p>Playwright for real-browser checks, Context7 for current library docs. Supabase (read-only), GitHub and Figma as opt-in examples.</p>
       </article>
-      <article class="card c-small">
+      <article class="card c-small" data-file=".github/">
         <span class="tag">GitHub</span>
         <h3>CI and @claude</h3>
         <p>Generic Node and Python CI, an <code>@claude</code> workflow for PRs, and a PR checklist template.</p>
       </article>
-      <article class="card c-small">
+      <article class="card c-small" data-file="docs/">
         <span class="tag">Knowledge</span>
         <h3>Memory in git</h3>
         <p><code>DESIGN.md</code> tokens, <code>docs/</code> decision records and <code>HANDOFF.md</code> for where the last agent stopped.</p>
@@ -348,7 +393,7 @@ footer a{color:var(--muted)}
       <h2>Honest about what it does and doesn't do.</h2>
     </div>
     <div class="split">
-      <article class="card">
+      <article class="card" data-file="protects.md">
         <span class="tag">What it protects</span>
         <h3>Guardrails, not a sandbox</h3>
         <ul>
@@ -357,7 +402,7 @@ footer a{color:var(--muted)}
           <li>Anything that changes the outside world (push, install, PR) asks first.</li>
         </ul>
       </article>
-      <article class="card">
+      <article class="card" data-file="read-first.md">
         <span class="tag">What you should know</span>
         <h3>Read the hooks first</h3>
         <ul>
