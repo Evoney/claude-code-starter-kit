@@ -98,6 +98,10 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.02em;font-
 .c-hooks{grid-column:span 3}
 .c-skills{grid-column:span 3}
 .c-small{grid-column:span 2}
+.c-babysit{grid-column:span 6;border-color:var(--accent)}
+.c-babysit p code{color:var(--accent)}
+.chips .new{color:var(--text);border-color:var(--accent)}
+.chips .new b{color:var(--accent);font-size:10px;text-transform:uppercase;margin-left:4px}
 .perm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .perm div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg2);min-width:0}
 .perm b{display:block;font:700 12px var(--mono);margin-bottom:8px;letter-spacing:.04em}
@@ -139,7 +143,7 @@ footer a{color:var(--muted)}
   .flow li{border-bottom:1px solid var(--line)}
   .flow li:nth-child(2n){border-right:0}
   .flow li:last-child{grid-column:1/-1;border-bottom:0;border-right:0}
-  .c-rules,.c-perms,.c-hooks,.c-skills,.c-small{grid-column:span 6}
+  .c-rules,.c-perms,.c-hooks,.c-skills,.c-small,.c-babysit{grid-column:span 6}
   .split{grid-template-columns:1fr}
   .links a.hide-m{display:none}
 }
@@ -202,7 +206,7 @@ footer a{color:var(--muted)}
   <span class="ok">+</span> .claude/hooks/block-danger.sh
   <span class="ok">+</span> .claude/skills/visual-review/SKILL.md
   <span class="d">~</span> CLAUDE.md exists <span class="d">-&gt; CLAUDE.starter.md</span>
-  <span class="d">... 34 files, nothing overwritten</span>
+  <span class="d">... 36 files, nothing overwritten</span>
 
 <span class="p">claude&gt;</span> <span class="t">clean up the build folder</span>
 <span class="d">Bash(rm -rf dist)</span>
@@ -252,7 +256,7 @@ footer a{color:var(--muted)}
       <li><h3>Build</h3><p>Skills and subagents do the work, one task and one context each.</p><code>.claude/agents</code></li>
       <li><h3>Verify</h3><p>Tests, lint, typecheck and build, with the real output shown.</p><code>/verify</code></li>
       <li><h3>Review</h3><p>For big jobs, a second AI reads the diff. Fix, then review again.</p><code>codex-review</code></li>
-      <li><h3>Ship</h3><p>PR, CI must pass, merge. Handoff note for the next session.</p><code>/ship</code></li>
+      <li><h3>Ship</h3><p>Open the PR, let <code>babysit</code> chase CI and comments. You merge.</p><code>/ship</code></li>
     </ol>
   </div>
 </section>
@@ -299,12 +303,23 @@ footer a{color:var(--muted)}
         <span class="tag">12 skills · 4 subagents · 2 commands</span>
         <h3>Procedures loaded only when needed</h3>
         <div class="chips">
-          <span>frontend-design</span><span>backend-data</span><span>docs-readme</span><span>documents</span><span>video-motion</span><span>research</span><span>codex-review</span><span>visual-review</span><span>media-apis</span><span>batch-llm</span><span>handoff</span>
+          <span>frontend-design</span><span>backend-data</span><span>docs-readme</span><span>documents</span><span>video-motion</span><span>research</span><span>codex-review</span><span>visual-review</span><span>media-apis</span><span>batch-llm</span><span>handoff</span><span class="new">babysit <b>new</b></span>
         </div>
         <div class="chips">
           <span>@backend</span><span>@researcher</span><span>@reviewer</span><span>@tester</span>
           <span>/verify</span><span>/ship</span>
         </div>
+      </article>
+
+      <article class="card c-babysit">
+        <span class="tag">New skill · babysit</span>
+        <h3>Your PR, watched until it's ready to merge</h3>
+        <p>Say <code>babysit PR 12</code>. Claude follows CI, fixes failures, handles review comments and resolves conflicts.</p>
+        <ul class="list">
+          <li><code>asks first</code>one yes before it commits and pushes to the PR branch</li>
+          <li><code>stops</code>after 3 tries on the same failure, or 5 rounds</li>
+          <li><code>never</code>merges, force-pushes or skips tests to turn CI green</li>
+        </ul>
       </article>
 
       <article class="card c-small">
