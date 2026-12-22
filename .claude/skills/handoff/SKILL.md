@@ -14,4 +14,4 @@ Rewrite `HANDOFF.md` (don't just append) with these sections, short and concrete
 - **Decisions and pitfalls**: what was decided and why; what broke and how it was worked around. Important decisions also become a file in `docs/decisions/`.
 - **How to verify**: relevant test/lint/build commands.
 
-Rules: no secrets, no pasting huge logs (summarize and point to the file), no promising what wasn't tested. Confirm the facts with `git status` and `git log` before writing.
+Rules: no secrets, no pasting huge logs (summarize and point to the file), no promising what wasn't tested. Confirm the facts with `git status` and `git log` before writing, and record the branch and last commit.

@@ -16,6 +16,8 @@ Write for someone who has never seen the project.
 6. How to contribute / open a PR.
 
 ## Newcomer test
+Only document commands you have run or read in the project's files. Never guess a flag or a script name.
+
 After writing, follow the README steps **literally** in a clean folder (or have a subagent with no context do it). Every step that fails or requires guessing becomes a README fix.
 
 ## Repo map

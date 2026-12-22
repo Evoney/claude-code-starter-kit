@@ -14,5 +14,5 @@ description: Generate slides (pptx), PDFs and spreadsheets (xlsx) from data or t
 1. Gather the content (data, text) **before** building the file.
 2. Generate the file in `out/` (git-ignored unless the user says otherwise).
 3. **Layout check**: convert to PDF, rasterize pages with `pdftoppm -png -r 80` and look at every page. Look for cut-off text, overlaps, overflowing tables, inconsistent fonts.
-4. Spreadsheets: use real formulas (not pasted values), freeze the header row, format numbers/dates, run a recalculation and confirm there are no `#REF!`/`#DIV/0!`.
+4. Spreadsheets: use real formulas (not pasted values), freeze the header row, format numbers/dates, recalculate (open and convert with LibreOffice; `openpyxl` does not compute formulas) and confirm there are no `#REF!`/`#DIV/0!`. Store untrusted text starting with `=`, `+`, `-` or `@` as text, not as a formula.
 5. Report the file path and what each sheet/slide contains.

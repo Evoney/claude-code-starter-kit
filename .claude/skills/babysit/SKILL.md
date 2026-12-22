@@ -14,10 +14,10 @@ Keep one pull request moving until it is ready for a human to merge. Never merge
 
 ## Loop
 Each round:
-1. **Checks**: `gh pr checks <n>`. While any are pending, wait with `gh pr checks <n> --watch` (run it in the background if it may take long).
+1. **Checks**: `gh pr checks <n>`. No checks at all is not the same as passing: say so. While any are pending, wait with `gh pr checks <n> --watch` (run it in the background if it may take long).
 2. **Failures**: read `gh run view <run-id> --log-failed`. Reproduce locally, fix the cause, run the tests, commit, push.
    - A flaky or infrastructure failure: re-run once with `gh run rerun <run-id> --failed`. If it fails again, treat it as real.
-3. **Review comments**: `gh pr view <n> --comments` and `gh api repos/{owner}/{repo}/pulls/<n>/comments --paginate`.
+3. **Review comments**: `gh pr view <n> --json reviews,comments` and `gh api repos/{owner}/{repo}/pulls/<n>/comments --paginate`.
    - Valid and in scope: fix it, then reply with the commit hash.
    - Wrong, unclear or out of scope: draft a reply and show it to the user. Don't change code just to please a comment.
 4. **Conflicts**: check `gh pr view <n> --json mergeable,mergeStateStatus`. Merge the base branch into the PR branch and resolve. Ask when the right resolution isn't obvious.

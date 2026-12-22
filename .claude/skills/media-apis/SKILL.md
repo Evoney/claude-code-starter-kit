@@ -13,7 +13,7 @@ description: Generate images, voice and audio through external APIs (image, TTS,
 ## Images
 1. Prompt = subject + style + palette (from `DESIGN.md`) + what to avoid.
 2. **Visual check**: open the image and check legible text, hands/faces, crops. Generate variations instead of accepting the first one.
-3. Respect the provider's license/permitted use; don't generate images of identifiable real people.
+3. Respect the provider's license/permitted use; don't generate images of identifiable real people. Don't clone or imitate a real person's voice without their consent.
 
 ## Voice and audio
 1. Script → approved final text → TTS. Do a 10 to 15 s sample before the whole audio.

@@ -8,7 +8,7 @@ description: Ask another AI (Codex CLI or Gemini CLI) for a second opinion on a 
 A different model catches mistakes the first one doesn't. Use it before a PR on large changes.
 
 ## Code review (diff)
-1. Generate the diff: `git diff main...HEAD > /tmp/review.diff` (or `git diff` for local changes).
+1. Generate the diff: `git diff main...HEAD > /tmp/review.diff` (or `git diff HEAD` for local changes). Use the repo's real base branch if it isn't `main`, and `git add -N .` first so new files show up.
 2. Call the reviewer:
    - Codex: `codex exec "Review this diff as a senior reviewer. List bugs, security risks and edge cases. Rate each item: critical / important / minor. Diff at /tmp/review.diff"`
    - Gemini: `gemini -p "<same prompt>"`

@@ -5,7 +5,7 @@ description: Open the real page in a headless browser, take screenshots at 3 wid
 
 # Visual review
 
-Prerequisite: the `playwright` MCP (already configured in `.mcp.json`) and the app running locally.
+Prerequisite: the `playwright` MCP (already configured in `.mcp.json`) and the app running locally. Without the MCP, write a short Playwright script; if no browser can run, say the check was **not done**.
 
 ## Steps
 1. Start the app (command in `CLAUDE.md`) and note the URL.
@@ -17,7 +17,7 @@ Prerequisite: the `playwright` MCP (already configured in `.mcp.json`) and the a
    - poor contrast, invisible focus
    - differences from `DESIGN.md` (colors, fonts, spacing)
 4. Interact: click the main buttons, open menus/modals, submit a form with invalid data.
-5. Check the browser console: new errors and warnings count as failures.
+5. Check `document.documentElement.scrollWidth` against the viewport width to catch hidden horizontal scroll. Check the browser console: new errors and warnings count as failures.
 6. List what is **broken** (with the width where it happens), fix it and re-capture.
 
 ## Visual second opinion (optional)

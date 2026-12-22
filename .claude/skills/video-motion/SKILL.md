@@ -8,6 +8,7 @@ description: Create videos and animations made with code (React/Remotion + ffmpe
 ## Suggested stack
 - **Remotion** (scenes as React components) for motion graphics and data-driven videos.
 - **ffmpeg** to cut, join, caption and encode.
+- Remotion needs a paid license for some companies: check its terms before adopting it at work.
 
 ## Flow
 1. Short script first: a list of scenes with duration and text/audio for each.
