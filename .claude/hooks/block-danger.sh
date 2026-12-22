@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# PreToolUse (Bash): bloqueia comandos destrutivos. Exit 2 = bloqueia e avisa o Claude.
-# Complementa as regras "deny" do settings.json (que casam por prefixo) com regex.
+# PreToolUse (Bash): blocks destructive commands. Exit 2 = block and tell Claude.
+# Complements the "deny" rules in settings.json (which match by prefix) with regexes.
 set -u
 
 input="$(cat)"
@@ -14,23 +14,23 @@ fi
 [ -z "$cmd" ] && exit 0
 
 block() {
-  echo "BLOQUEADO pelo hook block-danger: $1" >&2
-  echo "Comando: $cmd" >&2
-  echo "Se isso for realmente necessário, peça ao usuário para rodar manualmente." >&2
+  echo "BLOCKED by the block-danger hook: $1" >&2
+  echo "Command: $cmd" >&2
+  echo "If this is truly necessary, ask the user to run it manually." >&2
   exit 2
 }
 
-# rm recursivo+forçado em qualquer ordem de flags
+# recursive+forced rm, in any flag order
 if printf '%s' "$cmd" | grep -Eq '(^|[;&|[:space:]])rm[[:space:]]+(-[a-zA-Z]*[rR][a-zA-Z]*[[:space:]]+)*-[a-zA-Z]*[fF]|(^|[;&|[:space:]])rm[[:space:]]+(-[a-zA-Z]*[fF][a-zA-Z]*[[:space:]]+)*-[a-zA-Z]*[rR]'; then
-  block "rm recursivo/forçado"
+  block "recursive/forced rm"
 fi
 
 printf '%s' "$cmd" | grep -Eq 'git[[:space:]]+push.*(--force|[[:space:]]-f([[:space:]]|$))' && block "git push --force"
 printf '%s' "$cmd" | grep -Eq 'git[[:space:]]+reset[[:space:]]+--hard' && block "git reset --hard"
 printf '%s' "$cmd" | grep -Eq 'git[[:space:]]+clean[[:space:]]+-[a-zA-Z]*f' && block "git clean -f"
-printf '%s' "$cmd" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh' && block "pipe de download direto para o shell"
-printf '%s' "$cmd" | grep -Eq '(^|[;&|[:space:]])(sudo|mkfs)([[:space:]]|$)|dd[[:space:]]+if=' && block "comando privilegiado/destrutivo de disco"
-printf '%s' "$cmd" | grep -Eq '(cat|less|more|head|tail|cp|mv)[[:space:]]+[^|;&]*\.env([[:space:]]|$)' && block "leitura de .env (segredos vêm de variáveis de ambiente)"
-printf '%s' "$cmd" | grep -Eqi 'drop[[:space:]]+(database|table)|truncate[[:space:]]+table' && block "SQL destrutivo (DROP/TRUNCATE)"
+printf '%s' "$cmd" | grep -Eq '(curl|wget)[^|]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh' && block "piping a download straight into a shell"
+printf '%s' "$cmd" | grep -Eq '(^|[;&|[:space:]])(sudo|mkfs)([[:space:]]|$)|dd[[:space:]]+if=' && block "privileged/destructive disk command"
+printf '%s' "$cmd" | grep -Eq '(cat|less|more|head|tail|cp|mv)[[:space:]]+[^|;&]*\.env([[:space:]]|$)' && block "reading .env (secrets come from environment variables)"
+printf '%s' "$cmd" | grep -Eqi 'drop[[:space:]]+(database|table)|truncate[[:space:]]+table' && block "destructive SQL (DROP/TRUNCATE)"
 
 exit 0

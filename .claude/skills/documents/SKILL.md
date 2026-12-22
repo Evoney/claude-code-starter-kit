@@ -1,18 +1,18 @@
 ---
 name: documents
-description: Gerar slides (pptx), PDFs e planilhas (xlsx) a partir de dados ou texto, e conferir o resultado renderizado. Use quando o pedido for um arquivo de apresentação, relatório ou planilha.
+description: Generate slides (pptx), PDFs and spreadsheets (xlsx) from data or text, and check the rendered result. Use when the request is for a presentation, report or spreadsheet file.
 ---
 
-# Slides, PDFs e planilhas
+# Slides, PDFs and spreadsheets
 
-## Ferramentas
-- Se as skills oficiais de documentos da Anthropic estiverem instaladas (`pptx`, `pdf`, `xlsx`), use-as primeiro.
-- Senão: `python-pptx` (slides), `openpyxl` (planilhas com fórmulas), `reportlab` ou HTML→PDF via Playwright (PDF).
-- Conversão/preview: `libreoffice --headless --convert-to pdf arquivo.pptx`.
+## Tools
+- If Anthropic's official document skills (`pptx`, `pdf`, `xlsx`) are installed, use them first.
+- Otherwise: `python-pptx` (slides), `openpyxl` (spreadsheets with formulas), `reportlab` or HTML-to-PDF via Playwright (PDF).
+- Conversion/preview: `libreoffice --headless --convert-to pdf file.pptx`.
 
-## Fluxo
-1. Reúna o conteúdo (dados, texto) **antes** de montar o arquivo.
-2. Gere o arquivo em `out/` (pasta ignorada pelo git, a menos que o usuário peça o contrário).
-3. **Layout check**: converta para PDF, rasterize páginas com `pdftoppm -png -r 80` e olhe cada página. Procure texto cortado, sobreposição, tabelas estouradas, fontes inconsistentes.
-4. Planilhas: use fórmulas reais (não valores colados), congele cabeçalho, formate números/datas, rode um recálculo e confira que não há `#REF!`/`#DIV/0!`.
-5. Informe o caminho do arquivo e o que cada aba/slide contém.
+## Flow
+1. Gather the content (data, text) **before** building the file.
+2. Generate the file in `out/` (git-ignored unless the user says otherwise).
+3. **Layout check**: convert to PDF, rasterize pages with `pdftoppm -png -r 80` and look at every page. Look for cut-off text, overlaps, overflowing tables, inconsistent fonts.
+4. Spreadsheets: use real formulas (not pasted values), freeze the header row, format numbers/dates, run a recalculation and confirm there are no `#REF!`/`#DIV/0!`.
+5. Report the file path and what each sheet/slide contains.

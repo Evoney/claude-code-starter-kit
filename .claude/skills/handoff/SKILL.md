@@ -1,17 +1,17 @@
 ---
 name: handoff
-description: Atualizar o HANDOFF.md com o estado da sessão para que o próximo agente (ou pessoa) continue de onde esta parou. Use ao encerrar uma sessão ou antes de trocar de agente.
+description: Update HANDOFF.md with the session state so the next agent (or person) can continue where this one stopped. Use when ending a session or before switching agents.
 ---
 
 # Handoff
 
-Reescreva `HANDOFF.md` (não apenas acrescente) com estas seções, curtas e concretas:
+Rewrite `HANDOFF.md` (don't just append) with these sections, short and concrete:
 
-- **Objetivo atual**: uma frase.
-- **Feito**: o que já está pronto e verificado.
-- **Em andamento / parou aqui**: arquivo, função ou passo exato. Inclua o último comando que rodou e o resultado.
-- **Próximos passos**: lista numerada, na ordem.
-- **Decisões e armadilhas**: o que foi decidido e por quê; o que quebrou e como contornou. Decisões importantes também viram arquivo em `docs/decisions/`.
-- **Como verificar**: comandos de teste/lint/build relevantes.
+- **Current goal**: one sentence.
+- **Done**: what is already finished and verified.
+- **In progress / stopped here**: the exact file, function or step. Include the last command run and its result.
+- **Next steps**: a numbered list, in order.
+- **Decisions and pitfalls**: what was decided and why; what broke and how it was worked around. Important decisions also become a file in `docs/decisions/`.
+- **How to verify**: relevant test/lint/build commands.
 
-Regras: sem segredos, sem copiar logs enormes (resuma e aponte o arquivo), sem prometer o que não foi testado. Confirme os fatos com `git status` e `git log` antes de escrever.
+Rules: no secrets, no pasting huge logs (summarize and point to the file), no promising what wasn't tested. Confirm the facts with `git status` and `git log` before writing.

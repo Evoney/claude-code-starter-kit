@@ -1,21 +1,21 @@
 # HANDOFF.md
 
-Atualizado por `/handoff` ao fim de cada sessão. O hook de SessionStart mostra este arquivo ao próximo agente.
+Updated by `/handoff` at the end of each session. The SessionStart hook shows this file to the next agent.
 
-## Objetivo atual
-(nada em andamento)
+## Current goal
+(nothing in progress)
 
-## Feito
+## Done
 -
 
-## Em andamento / parou aqui
+## In progress / stopped here
 -
 
-## Próximos passos
+## Next steps
 1.
 
-## Decisões e armadilhas
+## Decisions and pitfalls
 -
 
-## Como verificar
-- Comandos: ver `CLAUDE.md`
+## How to verify
+- Commands: see `CLAUDE.md`

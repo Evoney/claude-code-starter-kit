@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Stop: antes do Claude dizer "pronto", roda os testes. Se falharem (exit 2), ele continua trabalhando.
-# - Só roda se houver mudanças não commitadas (conversa sem edição não dispara testes).
-# - Respeita stop_hook_active para nunca entrar em loop infinito.
-# - Desligue com: CLAUDE_SKIP_STOP_CHECK=1
+# Stop: before Claude says "done", runs the tests. If they fail (exit 2), it keeps working.
+# - Only runs when there are uncommitted changes (a chat without edits doesn't trigger tests).
+# - Respects stop_hook_active so it can never loop forever.
+# - Turn it off with: CLAUDE_SKIP_STOP_CHECK=1
 set -u
 
 input="$(cat)"
@@ -19,12 +19,12 @@ fi
 root="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 cd "$root" 2>/dev/null || exit 0
 
-# Sem mudanças no working tree? Nada a validar.
+# No changes in the working tree? Nothing to validate.
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   [ -z "$(git status --porcelain 2>/dev/null)" ] && exit 0
 fi
 
-# Descobrir o comando de teste.
+# Work out the test command.
 test_cmd=""
 if [ -s .claude/test-command ]; then
   test_cmd="$(head -n1 .claude/test-command)"
@@ -55,8 +55,8 @@ status=$?
 
 if [ $status -ne 0 ]; then
   {
-    echo "Os testes falharam (\`$test_cmd\`, exit $status). Corrija antes de dizer que terminou."
-    echo "----- últimas linhas -----"
+    echo "Tests failed (\`$test_cmd\`, exit $status). Fix them before saying you're done."
+    echo "----- last lines -----"
     printf '%s\n' "$out" | tail -n 40
   } >&2
   exit 2

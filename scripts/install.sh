@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Instala o kit em um projeto existente SEM sobrescrever nada que já exista.
+# Installs the kit into an existing project WITHOUT overwriting anything that already exists.
 #
-# Uso:
-#   scripts/install.sh [pasta-do-projeto] [--force] [--dry-run] [--minimal]
+# Usage:
+#   scripts/install.sh [project-folder] [--force] [--dry-run] [--minimal]
 #
-#   --force     sobrescreve arquivos existentes
-#   --dry-run   só mostra o que faria
-#   --minimal   instala só o essencial: CLAUDE.md, AGENTS.md, settings e hooks
+#   --force     overwrite existing files
+#   --dry-run   only show what it would do
+#   --minimal   install only the essentials: CLAUDE.md, AGENTS.md, settings and hooks
 #
-# Arquivos que já existem e são "de configuração" (CLAUDE.md, settings.json, .mcp.json)
-# ganham uma cópia lateral *.starter.* para você mesclar à mão.
+# Existing "config" files (CLAUDE.md, settings.json, .mcp.json) get a side copy
+# named *.starter.* so you can merge by hand.
 set -euo pipefail
 
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -22,20 +22,20 @@ for arg in "$@"; do
     --dry-run) DRY=1 ;;
     --minimal) MIN=1 ;;
     -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
-    -*) echo "Opção desconhecida: $arg" >&2; exit 1 ;;
+    -*) echo "Unknown option: $arg" >&2; exit 1 ;;
     *) TARGET="$arg" ;;
   esac
 done
 
-[ -d "$TARGET" ] || { echo "Pasta não encontrada: $TARGET" >&2; exit 1; }
+[ -d "$TARGET" ] || { echo "Folder not found: $TARGET" >&2; exit 1; }
 TARGET="$(cd "$TARGET" && pwd)"
-[ "$TARGET" = "$KIT" ] && { echo "Informe a pasta do SEU projeto (não a do kit)." >&2; exit 1; }
+[ "$TARGET" = "$KIT" ] && { echo "Pass the folder of YOUR project (not the kit's)." >&2; exit 1; }
 
 copied=0; skipped=0; side=0
 
 say() { printf '%s\n' "$*"; }
 
-# install_file <relpath-origem> [relpath-destino] [lateral:starter]
+# install_file <source-relpath> [dest-relpath] [side-copy: lateral]
 install_file() {
   local src="$KIT/$1" rel="${2:-$1}" mode="${3:-}"
   local dst="$TARGET/$rel"
@@ -46,11 +46,11 @@ install_file() {
       local base ext side_dst
       base="${rel%.*}"; ext="${rel##*.}"
       side_dst="$TARGET/${base}.starter.${ext}"
-      say "  ~ já existe: $rel  ->  cópia lateral: ${base}.starter.${ext}"
+      say "  ~ already exists: $rel  ->  side copy: ${base}.starter.${ext}"
       if [ "$DRY" -eq 0 ]; then mkdir -p "$(dirname "$side_dst")"; cp -L "$src" "$side_dst"; fi
       side=$((side+1))
     else
-      say "  = já existe, mantido: $rel"
+      say "  = already exists, kept: $rel"
       skipped=$((skipped+1))
     fi
     return 0
@@ -72,8 +72,8 @@ install_dir() {
   done < <(find "$KIT/$dir" -type f | sort)
 }
 
-say "Instalando em: $TARGET"
-[ "$DRY" -eq 1 ] && say "(dry-run: nada será gravado)"
+say "Installing into: $TARGET"
+[ "$DRY" -eq 1 ] && say "(dry run: nothing will be written)"
 say
 
 install_file CLAUDE.md CLAUDE.md lateral
@@ -101,7 +101,7 @@ if [ "$DRY" -eq 0 ]; then
   chmod +x "$TARGET"/.claude/hooks/*.sh 2>/dev/null || true
   chmod +x "$TARGET"/scripts/new-worktree.sh 2>/dev/null || true
 
-  # .gitignore: acrescenta só as linhas que faltam
+  # .gitignore: append only the missing lines
   touch "$TARGET/.gitignore"
   for line in ".env" ".env.*" "!.env.example" ".claude/settings.local.json" "CLAUDE.local.md" "out/"; do
     grep -qxF "$line" "$TARGET/.gitignore" || echo "$line" >> "$TARGET/.gitignore"
@@ -109,11 +109,11 @@ if [ "$DRY" -eq 0 ]; then
 fi
 
 say
-say "Pronto: $copied copiado(s), $skipped mantido(s), $side cópia(s) lateral(is) para mesclar."
+say "Done: $copied copied, $skipped kept, $side side cop$([ "$side" -eq 1 ] && echo y || echo ies) to merge."
 say
-say "Próximos passos:"
-say "  1. Edite CLAUDE.md (comandos, regras, 'nunca tocar') e DESIGN.md."
-say "     Depois mantenha AGENTS.md igual: rm AGENTS.md && ln -s CLAUDE.md AGENTS.md"
-say "  2. Se aparecerem arquivos *.starter.*, mescle com os seus e apague as cópias."
-say "  3. Abra o Claude Code na pasta e rode /hooks e /permissions para conferir."
-say "  4. Para o @claude nos PRs: /install-github-app e secret ANTHROPIC_API_KEY."
+say "Next steps:"
+say "  1. Edit CLAUDE.md (commands, rules, 'never touch') and DESIGN.md."
+say "     Then keep AGENTS.md identical: rm AGENTS.md && ln -s CLAUDE.md AGENTS.md"
+say "  2. If *.starter.* files appeared, merge them with yours and delete the copies."
+say "  3. Open Claude Code in the folder and run /hooks and /permissions to check."
+say "  4. For @claude on PRs: /install-github-app and the ANTHROPIC_API_KEY secret."

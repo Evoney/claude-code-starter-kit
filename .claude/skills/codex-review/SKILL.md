@@ -1,29 +1,29 @@
 ---
 name: codex-review
-description: Pedir uma segunda opinião de outra IA (Codex CLI ou Gemini CLI) sobre um diff ou plano, corrigir e revisar de novo até não restar nada sério. Use em jobs grandes antes de abrir PR.
+description: Ask another AI (Codex CLI or Gemini CLI) for a second opinion on a diff or plan, fix, and review again until nothing serious is left. Use on big jobs before opening a PR.
 ---
 
-# Revisão por outra IA
+# Review by another AI
 
-Modelo diferente enxerga erros que o primeiro não vê. Use antes de PR em mudanças grandes.
+A different model catches mistakes the first one doesn't. Use it before a PR on large changes.
 
-## Revisão de código (diff)
-1. Gere o diff: `git diff main...HEAD > /tmp/review.diff` (ou `git diff` para mudanças locais).
-2. Chame o revisor:
-   - Codex: `codex exec "Revise este diff como um revisor sênior. Liste bugs, riscos de segurança e casos de borda. Classifique cada item: crítico / importante / menor. Diff em /tmp/review.diff"`
-   - Gemini: `gemini -p "<mesmo prompt>"`
-3. Se nenhum CLI externo estiver instalado, use o subagente `reviewer` (contexto limpo) e avise o usuário que foi o mesmo modelo.
+## Code review (diff)
+1. Generate the diff: `git diff main...HEAD > /tmp/review.diff` (or `git diff` for local changes).
+2. Call the reviewer:
+   - Codex: `codex exec "Review this diff as a senior reviewer. List bugs, security risks and edge cases. Rate each item: critical / important / minor. Diff at /tmp/review.diff"`
+   - Gemini: `gemini -p "<same prompt>"`
+3. If no external CLI is installed, use the `reviewer` subagent (clean context) and tell the user it was the same model.
 
-## Revisão de plano (antes de codar)
-Envie o plano e peça: riscos, lacunas e o que ele faria diferente. Registre as respostas em `docs/plans/`.
+## Plan review (before coding)
+Send the plan and ask for: risks, gaps and what it would do differently. Record the answers in `docs/plans/`.
 
-## Loop de verificação
+## Verification loop
 ```
-revisar → corrigir os itens críticos/importantes → revisar de novo
-         repete até "nada sério sobrando" → só então abrir PR
+review → fix the critical/important items → review again
+         repeat until "nothing serious left" → only then open the PR
 ```
-Limite: 3 rodadas. Se ainda houver itens críticos, pare e mostre ao usuário.
+Limit: 3 rounds. If critical items remain, stop and show the user.
 
-## Cuidados
-- Não envie segredos nem `.env` no prompt ou no diff.
-- Trate a saída do revisor como sugestão: verifique cada achado no código antes de aplicar.
+## Cautions
+- Don't send secrets or `.env` in the prompt or the diff.
+- Treat the reviewer's output as suggestions: verify each finding in the code before applying it.

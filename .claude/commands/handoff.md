@@ -1,5 +1,5 @@
 ---
-description: Atualizar o HANDOFF.md com o estado desta sessão
+description: Update HANDOFF.md with the state of this session
 ---
 
-Use a skill `handoff` para reescrever `HANDOFF.md` com o estado atual. Confirme os fatos com `git status` e `git log` antes de escrever.
+Use the `handoff` skill to rewrite `HANDOFF.md` with the current state. Confirm the facts with `git status` and `git log` before writing.

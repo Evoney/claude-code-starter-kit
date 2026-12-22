@@ -1,13 +1,13 @@
 ---
 name: research
-description: Pesquisar documentação, issues e a web com fontes anexadas a cada afirmação. Use para comparar bibliotecas, investigar um erro, ou levantar o estado da arte antes de decidir.
+description: Research documentation, issues and the web with sources attached to every claim. Use to compare libraries, investigate an error, or survey the state of the art before deciding.
 ---
 
-# Pesquisa
+# Research
 
-1. Defina 2 a 5 **perguntas** concretas. Pergunta vaga gera resposta vaga.
-2. Para trabalho amplo, dispare vários subagentes `researcher` **em paralelo**, um por pergunta, cada um com contexto próprio.
-3. Ordem de fontes: documentação oficial atual (MCP `context7` quando disponível) > código-fonte/issues do projeto > posts técnicos > fóruns.
-4. **Fontes anexadas**: cada afirmação relevante termina com link. Sem link = marcar como "não verificado".
-5. Para APIs e bibliotecas, confirme a **versão** instalada no projeto antes de confiar na doc (`package.json`, lockfile).
-6. Entregue: resposta direta no topo, depois evidências, depois incertezas. Se houver decisão a tomar, registre em `docs/decisions/`.
+1. Define 2 to 5 concrete **questions**. A vague question gets a vague answer.
+2. For broad work, launch several `researcher` subagents **in parallel**, one per question, each with its own context.
+3. Source order: current official documentation (the `context7` MCP when available) > source code/project issues > technical posts > forums.
+4. **Sources attached**: every relevant claim ends with a link. No link = mark it "unverified".
+5. For APIs and libraries, confirm the **version** installed in the project before trusting the docs (`package.json`, lockfile).
+6. Deliver: direct answer first, then evidence, then uncertainties. If there's a decision to make, record it in `docs/decisions/`.

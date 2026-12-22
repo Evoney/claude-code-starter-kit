@@ -1,17 +1,17 @@
-# NNNN. Título curto da decisão
+# NNNN. Short decision title
 
-- Data: AAAA-MM-DD
-- Status: proposta | aceita | substituída por NNNN
+- Date: YYYY-MM-DD
+- Status: proposed | accepted | superseded by NNNN
 
-## Contexto
-Qual problema ou restrição forçou a decisão?
+## Context
+What problem or constraint forced the decision?
 
-## Decisão
-O que decidimos fazer, em uma ou duas frases.
+## Decision
+What we decided to do, in one or two sentences.
 
-## Alternativas consideradas
-- Opção A: por que não
-- Opção B: por que não
+## Alternatives considered
+- Option A: why not
+- Option B: why not
 
-## Consequências
-O que fica mais fácil, o que fica mais difícil, o que precisaremos revisitar.
+## Consequences
+What gets easier, what gets harder, what we will need to revisit.

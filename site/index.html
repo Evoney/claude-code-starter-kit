@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Code Starter Kit: the repo is the memory</title>
+<meta name="author" content="Evoney">
 <meta name="description" content="A drop-in Claude Code setup: house rules, safe permissions, hooks, skills, subagents, MCP servers and CI. One command to install, never overwrites your files.">
 <meta property="og:title" content="Claude Code Starter Kit">
 <meta property="og:description" content="Rules, permissions, hooks, skills, subagents and CI for Claude Code. Drop it into any project.">
@@ -318,7 +319,7 @@ footer a{color:var(--muted)}
         <ul>
           <li>Hooks run shell commands on your machine. They are short; read them before use.</li>
           <li><code>block-danger</code> is a safety net. For untrusted code, use a container or VM.</li>
-          <li>The kit's own files are written in Portuguese (pt-BR). The structure is language-agnostic.</li>
+          <li>It's a starting point: tune <code>allow</code>, <code>ask</code> and <code>deny</code> for your stack before you rely on it.</li>
         </ul>
       </article>
     </div>
@@ -337,7 +338,7 @@ footer a{color:var(--muted)}
           <code id="cmd2"><b>$</b> scripts/install.sh /path/to/project --dry-run</code>
           <button class="copy" id="copy2" type="button">Copy</button>
         </div>
-        <div class="cta"><a class="btn primary" href="https://github.com/Evoney/claude-code-starter-kit">Get the kit</a></div>
+        <div class="cta"><a class="btn primary" href="https://github.com/Evoney/claude-code-starter-kit">Get the kit</a><a class="btn" href="https://github.com/Evoney" rel="author"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Created by Evoney</a></div>
       </div>
     </div>
   </div>
@@ -346,7 +347,7 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <span>MIT License · Built for <a href="https://claude.com/claude-code">Claude Code</a></span>
+    <span>MIT License · Created by <a href="https://github.com/Evoney" rel="author">Evoney</a> · Built for <a href="https://claude.com/claude-code">Claude Code</a></span>
     <span><a href="https://github.com/Evoney/claude-code-starter-kit">Source</a> · <a href="https://github.com/Evoney/claude-code-starter-kit/issues">Issues</a></span>
   </div>
 </footer>

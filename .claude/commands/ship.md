@@ -1,12 +1,12 @@
 ---
-description: Checklist de entrega: verificar, revisar com outra IA, atualizar handoff e preparar PR
+description: Delivery checklist: verify, review with another AI, update handoff and prepare the PR
 ---
 
-Prepare a entrega desta branch:
+Prepare this branch for delivery:
 
-1. Rode `/verify`. Tudo deve estar verde.
-2. Se a mudança for grande, rode a skill `codex-review` até "nada sério sobrando".
-3. Atualize docs afetadas (README, `docs/decisions/` se houve decisão).
-4. Atualize `HANDOFF.md` (`/handoff`).
-5. Mostre `git status` e `git diff --stat`.
-6. Proponha título e descrição de PR (o que mudou, por quê, como testar, riscos). **Pergunte** antes de commitar, dar push ou abrir o PR.
+1. Run `/verify`. Everything must be green.
+2. If the change is large, run the `codex-review` skill until "nothing serious left".
+3. Update affected docs (README, `docs/decisions/` if a decision was made).
+4. Update `HANDOFF.md` (`/handoff`).
+5. Show `git status` and `git diff --stat`.
+6. Propose a PR title and description (what changed, why, how to test, risks). **Ask** before committing, pushing or opening the PR.

@@ -1,17 +1,17 @@
-## O que mudou
-<!-- 1 a 3 frases -->
+## What changed
+<!-- 1 to 3 sentences -->
 
-## Por quê
-<!-- problema ou issue relacionada -->
+## Why
+<!-- the problem, or the related issue -->
 
-## Como testar
-<!-- passos ou comandos -->
+## How to test
+<!-- steps or commands -->
 
 ## Checklist
-- [ ] Testes, lint e typecheck passam (`/verify`)
-- [ ] Mudança visual conferida em 375 / 768 / 1280px
-- [ ] Docs/README atualizados se necessário
-- [ ] Sem segredos no diff
-- [ ] `HANDOFF.md` atualizado (se a sessão parou no meio)
+- [ ] Tests, lint and typecheck pass (`/verify`)
+- [ ] Visual changes checked at 375 / 768 / 1280px
+- [ ] Docs/README updated if needed
+- [ ] No secrets in the diff
+- [ ] `HANDOFF.md` updated (if the session stopped midway)
 
-## Riscos / pontos de atenção
+## Risks / things to watch

@@ -1,24 +1,24 @@
 ---
 name: media-apis
-description: Gerar imagens, voz e áudio via APIs externas (imagem, TTS, transcrição) com chaves em variáveis de ambiente. Use para capas, ilustrações, narração e legendas.
+description: Generate images, voice and audio through external APIs (image, TTS, transcription) with keys in environment variables. Use for covers, illustrations, narration and captions.
 ---
 
-# Imagens, voz e áudio por API
+# Images, voice and audio via API
 
-## Regras de ouro
-- Chaves **somente** em variáveis de ambiente (ver `.env.example`). Nunca imprima, logue ou commite a chave.
-- Escreva um script curto em `scripts/` ou `tools/` para cada fluxo; não cole chamadas soltas no chat.
-- Salve saídas em `out/` e registre o prompt/parâmetros usados ao lado do arquivo (`.json`), para reproduzir.
+## Golden rules
+- Keys **only** in environment variables (see `.env.example`). Never print, log or commit a key.
+- Write a short script in `scripts/` or `tools/` for each flow; don't paste loose calls into the chat.
+- Save outputs in `out/` and record the prompt/parameters used next to the file (`.json`) so it can be reproduced.
 
-## Imagens
-1. Prompt = assunto + estilo + paleta (do `DESIGN.md`) + o que evitar.
-2. **Visual check**: abra a imagem, confira texto legível, mãos/rostos, cortes. Gere variações em vez de aceitar a primeira.
-3. Respeite licença/uso permitido do provedor; não gere imagens de pessoas reais identificáveis.
+## Images
+1. Prompt = subject + style + palette (from `DESIGN.md`) + what to avoid.
+2. **Visual check**: open the image and check legible text, hands/faces, crops. Generate variations instead of accepting the first one.
+3. Respect the provider's license/permitted use; don't generate images of identifiable real people.
 
-## Voz e áudio
-1. Roteiro → texto final aprovado → TTS. Faça um trecho de 10 a 15 s antes do áudio inteiro.
-2. **Listen-through**: confira tempo, pausas, nomes próprios e números lidos corretamente.
-3. Para legendas: transcrição com timestamps, depois revisão manual de nomes e termos técnicos.
+## Voice and audio
+1. Script → approved final text → TTS. Do a 10 to 15 s sample before the whole audio.
+2. **Listen-through**: check timing, pauses, proper names and numbers read correctly.
+3. For captions: transcription with timestamps, then manual review of names and technical terms.
 
-## Custos
-Antes de rodar em lote, estime o custo (itens × preço) e confirme com o usuário se passar de um limite razoável.
+## Costs
+Before running a batch, estimate the cost (items × price) and confirm with the user if it exceeds a reasonable limit.

@@ -1,37 +1,37 @@
 # DESIGN.md
 
-Fonte única de verdade visual. A skill `frontend-design` lê este arquivo antes de criar qualquer tela.
-Preencha com os valores reais do seu produto (troque os exemplos).
+Single source of truth for the visual language. The `frontend-design` skill reads this file before building any screen.
+Fill it in with your product's real values (replace the examples).
 
-## Cores
-| Token | Valor | Uso |
+## Colors
+| Token | Value | Use |
 |---|---|---|
-| `--color-bg` | `#0B0B0F` | fundo da página |
-| `--color-surface` | `#15151C` | cards, painéis |
-| `--color-text` | `#F4F4F6` | texto principal |
-| `--color-muted` | `#9A9AA8` | texto secundário |
-| `--color-accent` | `#E8704F` | ação principal, links |
-| `--color-danger` | `#E5484D` | erros |
-| `--color-success` | `#30A46C` | sucesso |
+| `--color-bg` | `#0B0B0F` | page background |
+| `--color-surface` | `#15151C` | cards, panels |
+| `--color-text` | `#F4F4F6` | primary text |
+| `--color-muted` | `#9A9AA8` | secondary text |
+| `--color-accent` | `#E8704F` | primary action, links |
+| `--color-danger` | `#E5484D` | errors |
+| `--color-success` | `#30A46C` | success |
 
-Contraste mínimo: 4.5:1 para texto normal (WCAG AA).
+Minimum contrast: 4.5:1 for normal text (WCAG AA).
 
-## Tipografia
-- Títulos: TODO (ex.: Inter 700)
-- Corpo: TODO (ex.: Inter 400, 16px / 1.6)
-- Código: TODO (ex.: JetBrains Mono)
-- Escala: 12 / 14 / 16 / 20 / 24 / 32 / 48
+## Typography
+- Headings: TODO (e.g. Inter 700)
+- Body: TODO (e.g. Inter 400, 16px / 1.6)
+- Code: TODO (e.g. JetBrains Mono)
+- Scale: 12 / 14 / 16 / 20 / 24 / 32 / 48
 
-## Espaçamento e forma
-- Escala de espaço: 4, 8, 12, 16, 24, 32, 48, 64
-- Raio de borda: 8px (cards), 999px (pílulas)
-- Sombras: sutis; prefira bordas de 1px a sombras pesadas
+## Spacing and shape
+- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64
+- Border radius: 8px (cards), 999px (pills)
+- Shadows: subtle; prefer 1px borders over heavy shadows
 
-## Componentes
-Liste aqui os componentes existentes (Button, Card, Input...) e onde estão no código.
-Reutilize antes de criar novos.
+## Components
+List the existing components (Button, Card, Input...) and where they live in the code.
+Reuse before creating new ones.
 
-## Tom e conteúdo
-- Idioma do produto: TODO
-- Tom de voz: TODO (ex.: direto, sem jargão)
-- Evite "cara de feito por IA": sem gradientes roxos genéricos, sem emojis como ícones, sem cards idênticos repetidos.
+## Tone and content
+- Product language: TODO
+- Voice: TODO (e.g. direct, no jargon)
+- Avoid the "made by AI" look: no generic purple gradients, no emojis as icons, no grids of identical cards.

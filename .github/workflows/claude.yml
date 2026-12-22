@@ -1,8 +1,8 @@
 name: Claude
 
-# Marque @claude em comentários de issue/PR e em revisões para o Claude trabalhar.
-# Pré-requisito: instalar o GitHub App do Claude (rode /install-github-app no Claude Code)
-# e criar o secret ANTHROPIC_API_KEY no repositório (Settings > Secrets and variables > Actions).
+# Mention @claude in issue/PR comments and reviews to put Claude to work.
+# Prerequisites: install the Claude GitHub App (run /install-github-app in Claude Code)
+# and create the ANTHROPIC_API_KEY secret (Settings > Secrets and variables > Actions).
 
 on:
   issue_comment:
@@ -29,7 +29,7 @@ jobs:
       id-token: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 1
       - uses: anthropics/claude-code-action@v1

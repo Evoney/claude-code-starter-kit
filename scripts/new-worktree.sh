@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Cria uma worktree isolada (uma pasta por agente/tarefa) a partir da branch atual.
-# Uso: scripts/new-worktree.sh <nome-da-branch> [branch-base]
+# Creates an isolated worktree (one folder per agent/task) from the current branch.
+# Usage: scripts/new-worktree.sh <branch-name> [base-branch]
 set -euo pipefail
 
-name="${1:?Uso: new-worktree.sh <nome-da-branch> [branch-base]}"
+name="${1:?Usage: new-worktree.sh <branch-name> [base-branch]}"
 base="${2:-$(git branch --show-current)}"
 root="$(git rev-parse --show-toplevel)"
 dir="$(dirname "$root")/$(basename "$root")-$name"
 
 git worktree add -b "$name" "$dir" "$base"
 echo
-echo "Worktree criada em: $dir"
-echo "Próximo passo:  cd \"$dir\" && claude"
-echo "Remover depois: git worktree remove \"$dir\""
+echo "Worktree created at: $dir"
+echo "Next step:     cd \"$dir\" && claude"
+echo "Remove later:  git worktree remove \"$dir\""

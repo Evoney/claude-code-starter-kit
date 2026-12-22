@@ -1,11 +1,11 @@
 ---
-description: Rodar testes, lint, typecheck e build e mostrar o resultado real
+description: Run tests, lint, typecheck and build and show the real output
 ---
 
-Verifique o estado atual do projeto:
+Verify the current state of the project:
 
-1. Leia `CLAUDE.md` para achar os comandos de teste, lint, typecheck e build.
-2. Rode cada um que existir e mostre o resultado real (não resuma como "passou" sem rodar).
-3. Se algo falhar, corrija a causa (não o teste, a menos que o teste esteja errado) e rode de novo.
-4. Se houve mudança visual, rode a skill `visual-review`.
-5. Termine com uma tabela: comando | resultado | observação.
+1. Read `CLAUDE.md` to find the test, lint, typecheck and build commands.
+2. Run each one that exists and show the real output (don't summarize as "passed" without running).
+3. If something fails, fix the cause (not the test, unless the test is wrong) and run again.
+4. If there was a visual change, run the `visual-review` skill.
+5. Finish with a table: command | result | notes.

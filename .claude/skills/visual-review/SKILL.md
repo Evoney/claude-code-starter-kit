@@ -1,26 +1,26 @@
 ---
 name: visual-review
-description: Abrir a página real no navegador headless, tirar screenshots em 3 larguras e revisar layout, texto cortado e elementos quebrados. Use depois de qualquer mudança visual.
+description: Open the real page in a headless browser, take screenshots at 3 widths and review layout, cut-off text and broken elements. Use after any visual change.
 ---
 
-# Revisão visual
+# Visual review
 
-Pré-requisito: MCP `playwright` (já configurado em `.mcp.json`) e o app rodando localmente.
+Prerequisite: the `playwright` MCP (already configured in `.mcp.json`) and the app running locally.
 
-## Passos
-1. Suba o app (comando em `CLAUDE.md`) e anote a URL.
-2. Para cada página/estado alterado, capture screenshots em **375px, 768px e 1280px** de largura.
-3. Inspecione cada imagem procurando:
-   - texto cortado, sobreposto ou fora do container
-   - rolagem horizontal inesperada
-   - imagens esticadas ou quebradas
-   - contraste ruim, foco invisível
-   - diferenças em relação ao `DESIGN.md` (cores, fontes, espaçamento)
-4. Interaja: clique nos botões principais, abra menus/modais, envie um formulário com dados inválidos.
-5. Verifique o console do navegador: erros e warnings novos contam como falha.
-6. Liste o que está **quebrado** (com a largura onde ocorre), corrija e refaça as capturas.
+## Steps
+1. Start the app (command in `CLAUDE.md`) and note the URL.
+2. For each changed page/state, capture screenshots at **375px, 768px and 1280px** wide.
+3. Inspect each image looking for:
+   - cut-off, overlapping or out-of-container text
+   - unexpected horizontal scroll
+   - stretched or broken images
+   - poor contrast, invisible focus
+   - differences from `DESIGN.md` (colors, fonts, spacing)
+4. Interact: click the main buttons, open menus/modals, submit a form with invalid data.
+5. Check the browser console: new errors and warnings count as failures.
+6. List what is **broken** (with the width where it happens), fix it and re-capture.
 
-## Segunda opinião visual (opcional)
-Em páginas importantes, envie os screenshots a outro modelo (ver `codex-review`) para apontar o que passou despercebido.
+## Visual second opinion (optional)
+On important pages, send the screenshots to another model (see `codex-review`) to point out what went unnoticed.
 
-Só diga "ok visualmente" depois de ter olhado as capturas dos três tamanhos.
+Only say "visually OK" after you've looked at the captures at all three sizes.

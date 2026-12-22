@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# PostToolUse (Edit|Write): formata o arquivo editado com o formatter do projeto, se existir.
-# Nunca falha a sessão: exit 0 sempre (formatação é conveniência, não gate).
+# PostToolUse (Edit|Write): formats the edited file with the project's formatter, if one exists.
+# Never fails the session: always exit 0 (formatting is a convenience, not a gate).
 set -u
 
 input="$(cat)"

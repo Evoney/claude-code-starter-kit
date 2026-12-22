@@ -1,23 +1,23 @@
 ---
 name: batch-llm
-description: Rodar classificação ou extração com LLM em grande volume (milhares de itens) usando um conjunto de avaliação pequeno antes e a Batch API da Anthropic para reduzir custo. Use em jobs em lote.
+description: Run LLM classification or extraction at large volume (thousands of items) using a small evaluation set first and Anthropic's Batch API to cut cost. Use for batch jobs.
 ---
 
-# Jobs de LLM em lote
+# Batch LLM jobs
 
-## Ordem obrigatória
-1. **Eval set primeiro**: separe ~50 linhas rotuladas à mão (ou revisadas) e meça acerto antes de escalar. Nunca rode 50.000 sem isso.
-2. Itere o prompt no eval set até a métrica ser aceitável. Registre prompt e métrica em `docs/`.
-3. **Script em lote** escrito pelo Claude Code, versionado, com:
-   - leitura em streaming (não carregar tudo na memória)
-   - saída incremental + checkpoint para retomar após falha
-   - validação do formato da resposta (JSON schema) e contagem de falhas
-   - idempotência (reexecutar não duplica)
-4. **Batch API** (Message Batches da Anthropic): processamento assíncrono com desconto de custo, ideal quando não precisa de resposta imediata. Consulte a documentação atual para limites e formato.
-5. Amostre 100 resultados do lote final e confira à mão antes de usar os dados.
+## Required order
+1. **Eval set first**: set aside ~50 hand-labeled (or reviewed) rows and measure accuracy before scaling. Never run 50,000 without this.
+2. Iterate the prompt on the eval set until the metric is acceptable. Record the prompt and metric in `docs/`.
+3. **Batch script** written by Claude Code, versioned, with:
+   - streaming reads (don't load everything into memory)
+   - incremental output + checkpoint to resume after a failure
+   - response format validation (JSON schema) and a failure count
+   - idempotency (re-running doesn't duplicate)
+4. **Batch API** (Anthropic's Message Batches): asynchronous processing at a lower cost, ideal when you don't need an immediate response. Check the current documentation for limits and format.
+5. Sample 100 results from the final batch and check them by hand before using the data.
 
-## Custo
-Calcule `itens × tokens médios × preço` com uma amostra real antes de disparar e confirme com o usuário.
+## Cost
+Compute `items × average tokens × price` from a real sample before launching, and confirm with the user.
 
-## Segurança
-Chave da API em variável de ambiente. Dados pessoais: minimize o que é enviado e respeite a política de privacidade do projeto.
+## Security
+API key in an environment variable. Personal data: minimize what is sent and respect the project's privacy policy.

@@ -1,20 +1,20 @@
 ---
 name: backend-data
-description: Criar ou alterar APIs, jobs, schemas e migrações de banco. Use em trabalho de backend, modelagem de dados e integrações.
+description: Build or change APIs, jobs, schemas and database migrations. Use for backend work, data modeling and integrations.
 ---
 
-# Backend & dados
+# Backend & data
 
-Para tarefas grandes, delegue ao subagente `backend` (uma tarefa, contexto próprio).
+For large tasks, delegate to the `backend` subagent (one task, its own context).
 
-## Regras
-1. Entenda o schema atual antes de propor mudanças (leia migrações/models; use o MCP do banco em **somente leitura** quando existir).
-2. Toda mudança de schema é uma **migração versionada**, reversível quando possível. Nunca altere o banco "na mão".
-3. Valide entradas na borda (tipos, tamanhos, formatos). Erros retornam código HTTP correto e mensagem útil, sem vazar detalhes internos.
-4. Endpoints e jobs novos nascem com teste (caso feliz + ao menos um caso de erro).
-5. Consultas: evite N+1, crie índice para colunas filtradas com frequência, use paginação.
-6. Segredos só por variável de ambiente. Nunca em código, logs ou testes.
-7. Jobs: idempotentes (rodar duas vezes não duplica efeito) e com retry/backoff.
+## Rules
+1. Understand the current schema before proposing changes (read migrations/models; use the database MCP in **read-only** mode when available).
+2. Every schema change is a **versioned migration**, reversible when possible. Never change the database by hand.
+3. Validate input at the edge (types, sizes, formats). Errors return the right HTTP status and a useful message, without leaking internals.
+4. New endpoints and jobs ship with tests (happy path plus at least one error case).
+5. Queries: avoid N+1, add an index for frequently filtered columns, paginate.
+6. Secrets only via environment variables. Never in code, logs or tests.
+7. Jobs: idempotent (running twice doesn't duplicate effects) and with retry/backoff.
 
-## Fechamento
-Rode testes + typecheck. Descreva no resumo: o que mudou no schema, como migrar e como reverter.
+## Closing
+Run tests + typecheck. In the summary, describe: what changed in the schema, how to migrate and how to roll back.

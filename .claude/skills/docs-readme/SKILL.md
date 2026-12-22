@@ -1,22 +1,22 @@
 ---
 name: docs-readme
-description: Escrever ou atualizar README, guias de onboarding e documentação para quem chega novo no projeto. Use ao documentar um repositório ou feature.
+description: Write or update a README, onboarding guides and documentation for people new to the project. Use when documenting a repository or feature.
 ---
 
 # Docs & README
 
-Escreva para alguém que nunca viu o projeto.
+Write for someone who has never seen the project.
 
-## README mínimo
-1. O que é e para quem (2 frases).
-2. Pré-requisitos e **como rodar em menos de 5 comandos**.
-3. Como testar.
-4. Estrutura de pastas (só o essencial).
-5. Variáveis de ambiente (nome, para que serve, exemplo fictício). Nunca valores reais.
-6. Como contribuir / abrir PR.
+## Minimal README
+1. What it is and who it's for (2 sentences).
+2. Prerequisites and **how to run it in 5 commands or fewer**.
+3. How to test.
+4. Folder structure (only the essentials).
+5. Environment variables (name, purpose, fictional example). Never real values.
+6. How to contribute / open a PR.
 
 ## Newcomer test
-Depois de escrever, execute os passos do README **literalmente** em uma pasta limpa (ou peça a um subagente sem contexto para fazer). Cada passo que falhar ou exigir adivinhação vira correção no README.
+After writing, follow the README steps **literally** in a clean folder (or have a subagent with no context do it). Every step that fails or requires guessing becomes a README fix.
 
-## Mapa do repo
-Se faltar, crie/atualize uma seção "Onde fica o quê" apontando para `docs/`, `DESIGN.md`, `CLAUDE.md`.
+## Repo map
+If missing, create/update a "Where things live" section pointing to `docs/`, `DESIGN.md` and `CLAUDE.md`.
