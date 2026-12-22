@@ -1,0 +1,8 @@
+{
+  "name": "evoney",
+  "description": "Plugins by Evoney",
+  "owner": { "name": "Evoney" },
+  "plugins": [
+    { "name": "starter-kit", "source": "./", "description": "Safety hooks, skills, subagents and commands for Claude Code" }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "claude-code-starter-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drop-in Claude Code setup: rules, permissions, hooks, skills, subagents and CI",
+  "license": "MIT",
+  "author": "Evoney (https://github.com/Evoney)",
+  "repository": "github:Evoney/claude-code-starter-kit",
+  "bin": { "claude-code-starter-kit": "bin/cli.js" },
+  "scripts": { "test": "bash tests/install.test.sh" }
+}

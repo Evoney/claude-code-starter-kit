@@ -6,19 +6,52 @@ A drop-in setup for [Claude Code](https://claude.com/claude-code): house rules, 
 
 Core idea: **the repository is the memory.** Everything the agent needs to know lives in versioned files, so the next session (yours, another dev's, or another agent's) starts where the last one stopped.
 
-## Quick install
+## Install
+
+Pick one. Every script method accepts `--dry-run`, `--minimal` and `--force`, and **never overwrites** unless you pass `--force`: existing `CLAUDE.md`, `.claude/settings.json` or `.mcp.json` get a `*.starter.*` copy to merge by hand.
+
+### 1. npx (no clone)
+
+Run inside your project. Needs Node.js and bash (Git Bash or WSL on Windows).
+
+```bash
+npx github:Evoney/claude-code-starter-kit --dry-run
+npx github:Evoney/claude-code-starter-kit
+```
+
+### 2. Shell script (no Node)
+
+Download, read it, then run it inside your project:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Evoney/claude-code-starter-kit/main/scripts/remote-install.sh
+bash remote-install.sh . --dry-run
+bash remote-install.sh .
+```
+
+### 3. Claude Code plugin (no files in your repo)
+
+In a Claude Code session:
+
+```
+/plugin marketplace add Evoney/claude-code-starter-kit
+/plugin install starter-kit@evoney
+```
+
+The plugin brings the hooks, skills, subagents, commands and MCP servers. It does **not** bring `CLAUDE.md`, permissions, CI or `DESIGN.md`/`docs/`: use a script method for those. Don't combine both in one project, or the hooks run twice.
+
+### 4. Clone
 
 ```bash
 git clone https://github.com/Evoney/claude-code-starter-kit.git
-cd claude-code-starter-kit
-scripts/install.sh /path/to/your/project --dry-run   # preview what will happen
-scripts/install.sh /path/to/your/project
+claude-code-starter-kit/scripts/install.sh /path/to/your/project
 ```
 
-The installer **never overwrites** anything. If `CLAUDE.md`, `.claude/settings.json` or `.mcp.json` already exist, it writes a `*.starter.*` copy next to them for you to merge by hand.
-Options: `--minimal` (rules, permissions and hooks only), `--force` (overwrite), `--dry-run`.
+### 5. Ask Claude Code
 
-You can also use GitHub's **Use this template** button (if the repository is marked as a template) and delete what you don't need.
+Paste this into a session in your project:
+
+> Clone https://github.com/Evoney/claude-code-starter-kit into a temporary folder, read its hooks, run `scripts/install.sh` here with `--dry-run`, compare with my current setup and install only after I say OK.
 
 After installing:
 
@@ -87,7 +120,9 @@ You decide/approve → Claude Code (main agent) plans and splits the work
 │   └── commands/   verify · ship · handoff
 ├── .github/        workflows (ci, claude) · pull_request_template.md
 ├── docs/           decisions/ (ADRs), specs, plans
-└── scripts/        install.sh · new-worktree.sh
+├── .claude-plugin/ plugin.json · marketplace.json  (plus plugin/hooks.json)
+├── bin/  tests/    npx entry point · installer smoke test (npm test)
+└── scripts/        install.sh · remote-install.sh · new-worktree.sh
 ```
 
 ## Contributing

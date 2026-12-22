@@ -126,7 +126,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);fon
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:var(--muted)}
 
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.methods .install{margin-top:14px}
+.methods .install code{font-size:12.5px}
+
 @media (max-width:900px){
+  .methods{grid-template-columns:minmax(0,1fr)}
   .hero .wrap,.band{grid-template-columns:minmax(0,1fr)}
   .band > *{min-width:0}
   .hero{padding-top:56px}
@@ -159,6 +164,7 @@ footer a{color:var(--muted)}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Claude Code Starter Kit"><i>&gt;_</i><span>claude-code-starter-kit</span></a>
     <div class="links">
+      <a class="hide-m" href="#install">Install</a>
       <a class="hide-m" href="#workflow">Workflow</a>
       <a class="hide-m" href="#kit">What's inside</a>
       <a class="hide-m" href="#safety">Safety</a>
@@ -210,6 +216,29 @@ footer a{color:var(--muted)}
     </div>
   </div>
 </header>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">// install</p>
+      <h2>Pick how you want it.</h2>
+      <p>Script installs never overwrite your files unless you pass <code>--force</code>.</p>
+    </div>
+    <div class="methods">
+      <article class="card"><span class="tag">npx</span><h3>Run in your project</h3><p>No clone. Needs Node.js and bash.</p>
+        <div class="install"><code id="m1">npx github:Evoney/claude-code-starter-kit</code><button class="copy" data-copy="m1" type="button">Copy</button></div>
+      </article>
+      <article class="card"><span class="tag">Claude Code plugin</span><h3>Nothing added to your repo</h3><p>Hooks, skills, agents, commands and MCP. No CLAUDE.md, permissions or CI.</p>
+        <div class="install"><code id="m2">/plugin marketplace add Evoney/claude-code-starter-kit</code><button class="copy" data-copy="m2" type="button">Copy</button></div>
+        <div class="install"><code id="m3">/plugin install starter-kit@evoney</code><button class="copy" data-copy="m3" type="button">Copy</button></div>
+      </article>
+      <article class="card"><span class="tag">Shell script</span><h3>No Node needed</h3><p>Download it, read it, run it.</p>
+        <div class="install"><code id="m4">curl -fsSLO https://raw.githubusercontent.com/Evoney/claude-code-starter-kit/main/scripts/remote-install.sh</code><button class="copy" data-copy="m4" type="button">Copy</button></div>
+        <div class="install"><code id="m5">bash remote-install.sh . --dry-run</code><button class="copy" data-copy="m5" type="button">Copy</button></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section id="workflow">
   <div class="wrap">
@@ -369,6 +398,7 @@ footer a{color:var(--muted)}
     });
   }
   wire('copy','cmd'); wire('copy2','cmd2');
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){ b.id='b-'+b.dataset.copy; wire(b.id,b.dataset.copy); });
 })();
 </script>
 </body>

@@ -1,0 +1,18 @@
+{
+  "name": "starter-kit",
+  "version": "1.0.0",
+  "description": "Safety hooks, skills, subagents and commands for Claude Code",
+  "author": { "name": "Evoney", "url": "https://github.com/Evoney" },
+  "homepage": "https://evoney.github.io/claude-code-starter-kit/",
+  "repository": "https://github.com/Evoney/claude-code-starter-kit",
+  "license": "MIT",
+  "skills": ["./.claude/skills/"],
+  "commands": ["./.claude/commands/"],
+  "agents": [
+    "./.claude/agents/backend.md",
+    "./.claude/agents/researcher.md",
+    "./.claude/agents/reviewer.md",
+    "./.claude/agents/tester.md"
+  ],
+  "hooks": "./plugin/hooks.json"
+}
