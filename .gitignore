@@ -1,0 +1,13 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Configuração pessoal do Claude Code
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Saídas geradas
+out/
+node_modules/
+.DS_Store
