@@ -4,6 +4,8 @@ A drop-in setup for [Claude Code](https://claude.com/claude-code): house rules, 
 
 > **Note:** the kit's own files (`CLAUDE.md`, skills, agents, hook messages) are written in Portuguese (pt-BR). Translate them to your team's language as needed; the structure works the same.
 
+**Project page:** https://evoney.github.io/claude-code-starter-kit/
+
 Core idea: **the repository is the memory.** Everything the agent needs to know lives in versioned files, so the next session (yours, another dev's, or another agent's) starts where the last one stopped.
 
 ## Quick install
