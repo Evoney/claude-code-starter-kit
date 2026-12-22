@@ -66,7 +66,7 @@ After installing:
 | House rules | `CLAUDE.md`, `AGENTS.md` | Commands, style, what not to touch. `AGENTS.md` is a copy for other agents. |
 | Permissions | `.claude/settings.json` | `allow` read/test/lint, `ask` push/install, `deny` `.env`, `~/.ssh`, `rm -rf`, force-push. |
 | Hooks | `.claude/hooks/` | Block dangerous commands, format on edit, run tests before "done", inject `HANDOFF.md` at session start. |
-| Skills | `.claude/skills/` | Design, backend, docs, documents, video, research, second-AI review, visual review, media APIs, batch jobs, handoff. |
+| Skills | `.claude/skills/` | Design, backend, docs, documents, video, research, second-AI review, visual review, media APIs, batch jobs, PR babysitting, handoff. |
 | Subagents | `.claude/agents/` | `backend`, `researcher`, `reviewer`, `tester`. |
 | Commands | `.claude/commands/` | `/verify`, `/ship`. (`/handoff` comes from the skill.) |
 | MCP | `.mcp.json`, `.mcp.optional.json` | Playwright and Context7 by default; Supabase (read-only), GitHub and Figma as optional examples. |
@@ -115,7 +115,7 @@ You decide/approve → Claude Code (main agent) plans and splits the work
 ├── .claude/
 │   ├── settings.json
 │   ├── hooks/      block-danger · format-lint · check-done · session-context
-│   ├── skills/     11 skills
+│   ├── skills/     12 skills
 │   ├── agents/     backend · researcher · reviewer · tester
 │   └── commands/   verify · ship
 ├── .github/        workflows (ci, claude) · pull_request_template.md
