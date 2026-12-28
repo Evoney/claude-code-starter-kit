@@ -23,7 +23,7 @@ Each round:
 4. **Conflicts**: check `gh pr view <n> --json mergeable,mergeStateStatus`. Merge the base branch into the PR branch and resolve. Ask when the right resolution isn't obvious.
 
 ## Stop when
-- **Ready**: checks green, no conflicts, no comment left unanswered. Report it.
+- **Ready**: checks green, no conflicts, no comment left unanswered. Report it, and offer `pre-merge-review` for the merge decision.
 - **Stuck**: the same failure survives 3 fix attempts, or 5 rounds have passed. Report what was tried.
 - **Needs a human**: a product or design decision, secrets, permissions, or a required approval.
 - The PR was merged or closed.
