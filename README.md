@@ -66,7 +66,7 @@ After installing:
 | House rules | `CLAUDE.md`, `AGENTS.md` | Commands, style, what not to touch. `AGENTS.md` is a copy for other agents. |
 | Permissions | `.claude/settings.json` | `allow` read/test/lint, `ask` push/install, `deny` `.env`, `~/.ssh`, `rm -rf`, force-push. |
 | Hooks | `.claude/hooks/` | Block dangerous commands, format on edit, run tests before "done", inject `HANDOFF.md` at session start. |
-| Skills | `.claude/skills/` | Design, backend, docs, documents, video, research, second-AI review, visual review, media APIs, batch jobs, PR babysitting, handoff. |
+| Skills | `.claude/skills/` | Design, backend, docs, documents, video, research, second-AI review, visual review, media APIs, batch jobs, PR babysitting, pre-merge review, handoff. |
 | Subagents | `.claude/agents/` | `backend`, `researcher`, `reviewer`, `tester`. |
 | Commands | `.claude/commands/` | `/verify`, `/ship`. (`/handoff` comes from the skill.) |
 | MCP | `.mcp.json`, `.mcp.optional.json` | Playwright and Context7 by default; Supabase (read-only), GitHub and Figma as optional examples. |
@@ -81,7 +81,7 @@ You decide/approve → Claude Code (main agent) plans and splits the work
    → subagents do the heavy lifting
    → hooks block the dangerous stuff and require green tests before "done"
    → (big jobs) another AI reviews → fix → review again
-   → PR → CI green → merge
+   → PR → CI green → pre-merge review → merge
 ```
 
 - **Plan mode:** Shift+Tab. Claude writes the plan, you approve it before any code.
@@ -115,7 +115,7 @@ You decide/approve → Claude Code (main agent) plans and splits the work
 ├── .claude/
 │   ├── settings.json
 │   ├── hooks/      block-danger · format-lint · check-done · session-context
-│   ├── skills/     12 skills
+│   ├── skills/     13 skills
 │   ├── agents/     backend · researcher · reviewer · tester
 │   └── commands/   verify · ship
 ├── .github/        workflows (ci, claude) · pull_request_template.md
