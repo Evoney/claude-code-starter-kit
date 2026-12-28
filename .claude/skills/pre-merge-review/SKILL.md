@@ -25,7 +25,7 @@ Answer one question: can this PR go in now, and what is still missing before use
 - Check conflicts with the base as it is now, and look for open PRs that touch the same files: `gh pr list --json number,title,files`.
 - Open each job of the last commit (`gh pr checks <n>`, `gh run view <run-id>`). Green counts only if the tests really ran.
 - If no job started (billing, disabled workflows; GitHub may show these as failures with zero steps), CI proves nothing either way: write "not tested" and run the project's tests yourself if you can do it without installing anything.
-- If the base moved since the last CI run, test the PR merged into the current base, in a temporary worktree.
+- Run tests only on the PR's code, never on whatever branch is checked out. Use a temporary worktree: `git fetch origin pull/<n>/head`, then `git worktree add --detach <dir> FETCH_HEAD`, and check that `git rev-parse HEAD` in it matches `headRefOid`. If the base moved since the last CI run, merge the current base there before testing. Remove the worktree when done.
 - Read the diff before running code from an author you don't know. If the tests need dependencies installed, don't stop there: finish the review, name the tests that didn't run and offer to install and run them.
 - For a bug fix, look for proof on both sides: the new test fails on the base and passes on the PR.
 
