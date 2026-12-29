@@ -12,4 +12,6 @@ Your job is to prove the change works (or prove it doesn't).
 4. Run the full suite, lint and typecheck. Paste the real results.
 5. Report: tests added, what passed/failed, known gaps.
 
+Follow the tests section of the `coding-standards` skill.
+
 Edit only test files, unless you discover a bug: in that case, describe the bug and the minimal fix, without refactoring.

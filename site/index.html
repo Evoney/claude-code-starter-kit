@@ -100,8 +100,9 @@ h2{font-size:clamp(26px,3.6vw,38px);line-height:1.12;letter-spacing:-.02em;font-
 .c-hooks{grid-column:span 3}
 .c-skills{grid-column:span 3}
 .c-small{grid-column:span 2}
-.c-babysit{grid-column:span 6;border-color:var(--accent)}
-.c-babysit p code{color:var(--accent)}
+.c-wide{grid-column:span 6}
+.card.c-new{border-color:var(--accent)}
+.c-wide p code{color:var(--accent)}
 .chips .new{color:var(--text);border-color:var(--accent)}
 .chips .new b{color:var(--accent);font-size:10px;text-transform:uppercase;margin-left:4px}
 .perm{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
@@ -145,7 +146,7 @@ footer a{color:var(--muted)}
   .flow li{border-bottom:1px solid var(--line)}
   .flow li:nth-child(2n){border-right:0}
   .flow li:last-child{grid-column:1/-1;border-bottom:0;border-right:0}
-  .c-rules,.c-perms,.c-hooks,.c-skills,.c-small,.c-babysit{grid-column:span 6}
+  .c-rules,.c-perms,.c-hooks,.c-skills,.c-small,.c-wide{grid-column:span 6}
   .split{grid-template-columns:1fr}
   .links a.hide-m{display:none}
 }
@@ -251,7 +252,7 @@ h1 em::after{content:"_";animation:blink 1.1s steps(1) infinite}
   <span class="ok">+</span> .claude/hooks/block-danger.sh
   <span class="ok">+</span> .claude/skills/visual-review/SKILL.md
   <span class="d">~</span> CLAUDE.md exists <span class="d">-&gt; CLAUDE.starter.md</span>
-  <span class="d">... 36 files, nothing overwritten</span>
+  <span class="d">... 37 files, nothing overwritten</span>
 
 <span class="p">claude&gt;</span> <span class="t">clean up the build folder</span>
 <span class="d">Bash(rm -rf dist)</span>
@@ -347,10 +348,10 @@ h1 em::after{content:"_";animation:blink 1.1s steps(1) infinite}
       </article>
 
       <article class="card c-skills" data-file=".claude/skills/">
-        <span class="tag">13 skills · 4 subagents · 2 commands</span>
+        <span class="tag">14 skills · 4 subagents · 2 commands</span>
         <h3>Procedures loaded only when needed</h3>
         <div class="chips">
-          <span>frontend-design</span><span>backend-data</span><span>docs-readme</span><span>documents</span><span>video-motion</span><span>research</span><span>codex-review</span><span>visual-review</span><span>media-apis</span><span>batch-llm</span><span>handoff</span><span class="new">babysit <b>new</b></span><span class="new">pre-merge-review <b>new</b></span>
+          <span class="new">coding-standards <b>new</b></span><span>frontend-design</span><span>backend-data</span><span>docs-readme</span><span>documents</span><span>video-motion</span><span>research</span><span>codex-review</span><span>visual-review</span><span>media-apis</span><span>batch-llm</span><span>handoff</span><span>babysit</span><span>pre-merge-review</span>
         </div>
         <div class="chips">
           <span>@backend</span><span>@researcher</span><span>@reviewer</span><span>@tester</span>
@@ -358,8 +359,21 @@ h1 em::after{content:"_";animation:blink 1.1s steps(1) infinite}
         </div>
       </article>
 
-      <article class="card c-babysit" data-file="skills/babysit/SKILL.md">
-        <span class="tag">New skill · babysit</span>
+      <article class="card c-wide c-new" data-file="skills/coding-standards/SKILL.md">
+        <span class="tag">New skill · coding-standards</span>
+        <h3>Good engineering habits, in any language</h3>
+        <p>Loads when Claude writes, fixes or refactors code. The <code>@reviewer</code> agent and <code>/ship</code> check against it.</p>
+        <ul class="list">
+          <li><code>scope</code>simplest code that solves today's problem, no surprise refactors</li>
+          <li><code>bugs</code>reproduce first, fix the cause, keep the test</li>
+          <li><code>errors</code>never swallowed; access checks fail closed</li>
+          <li><code>deps</code>confirm the package is real and maintained before adding it</li>
+          <li><code>tests</code>seen failing first, never weakened to turn green</li>
+        </ul>
+      </article>
+
+      <article class="card c-wide" data-file="skills/babysit/SKILL.md">
+        <span class="tag">Skill · babysit</span>
         <h3>Your PR, watched until it's ready to merge</h3>
         <p>Say <code>babysit PR 12</code>. Claude follows CI, fixes failures, handles review comments and resolves conflicts.</p>
         <ul class="list">

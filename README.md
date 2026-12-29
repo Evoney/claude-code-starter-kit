@@ -66,7 +66,7 @@ After installing:
 | House rules | `CLAUDE.md`, `AGENTS.md` | Commands, style, what not to touch. `AGENTS.md` is a copy for other agents. |
 | Permissions | `.claude/settings.json` | `allow` read/test/lint, `ask` push/install, `deny` `.env`, `~/.ssh`, `rm -rf`, force-push. |
 | Hooks | `.claude/hooks/` | Block dangerous commands, format on edit, run tests before "done", inject `HANDOFF.md` at session start. |
-| Skills | `.claude/skills/` | Design, backend, docs, documents, video, research, second-AI review, visual review, media APIs, batch jobs, PR babysitting, pre-merge review, handoff. |
+| Skills | `.claude/skills/` | Coding standards, design, backend, docs, documents, video, research, second-AI review, visual review, media APIs, batch jobs, PR babysitting, pre-merge review, handoff. |
 | Subagents | `.claude/agents/` | `backend`, `researcher`, `reviewer`, `tester`. |
 | Commands | `.claude/commands/` | `/verify`, `/ship`. (`/handoff` comes from the skill.) |
 | MCP | `.mcp.json`, `.mcp.optional.json` | Playwright and Context7 by default; Supabase (read-only), GitHub and Figma as optional examples. |
@@ -85,6 +85,7 @@ You decide/approve → Claude Code (main agent) plans and splits the work
 ```
 
 - **Plan mode:** Shift+Tab. Claude writes the plan, you approve it before any code.
+- **Coding standards:** the `coding-standards` skill loads when Claude writes, fixes or refactors code: small scope, root-cause fixes, errors, security, dependencies and tests that can fail. The `reviewer` subagent and `/ship` check against it. Your `CLAUDE.md` and linter win when they disagree.
 - **Verification:** `/verify` runs tests/lint/typecheck/build and shows the real output.
 - **Shipping:** `/ship` closes the loop (verify, review, docs, handoff, PR) and asks before committing or pushing.
 - **Handoff:** `/handoff` updates `HANDOFF.md`; the SessionStart hook shows it in the next session.
@@ -115,7 +116,7 @@ You decide/approve → Claude Code (main agent) plans and splits the work
 ├── .claude/
 │   ├── settings.json
 │   ├── hooks/      block-danger · format-lint · check-done · session-context
-│   ├── skills/     13 skills
+│   ├── skills/     14 skills
 │   ├── agents/     backend · researcher · reviewer · tester
 │   └── commands/   verify · ship
 ├── .github/        workflows (ci, claude) · pull_request_template.md

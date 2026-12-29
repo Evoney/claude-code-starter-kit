@@ -9,7 +9,7 @@ TODO: one sentence on what this project is and who uses it.
 ## Commands
 - Install: `TODO` (e.g. `pnpm install`)
 - Run locally: `TODO`
-- Tests: `TODO` (e.g. `pnpm test`)
+- Tests: `TODO` (e.g. `pnpm test`); one file: `TODO`
 - Lint / format: `TODO`
 - Typecheck: `TODO`
 - Build: `TODO`
@@ -20,6 +20,8 @@ TODO: one sentence on what this project is and who uses it.
 ## Code style
 - Follow the style of the neighboring files before inventing a new one.
 - Small, focused changes. No refactoring outside the scope of the request.
+- Fix the cause, not the symptom. Never weaken a test to make it pass.
+- Writing or fixing code: follow the `coding-standards` skill.
 - Code identifiers in English; end-user text in the product's language.
 
 ## Never touch
